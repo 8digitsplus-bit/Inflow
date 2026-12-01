@@ -1,9 +1,7 @@
 # InFlow — ROADMAP
 
 ## P0
-- REDEPLOY production (live site still runs an old build with Useberry; cancel-at-period-end and the legal fallback refresh aren't live)
-- Make ProdFix wait for cookie consent (__pf_did/__pf_session localStorage is written before consent; PECR)
-- Cookie Policy: add session_token, inflow_authed/inflow_last_account, __pf_did/__pf_session manually; rescan Termly after redeploy (csrf_token 'Django' / s7 'Adobe' likely Useberry)
+- Push latest (ProdFix consent gating + framing headers + refreshed legal backups), then verify live headers and consent behaviour
 - Closed beta launch checks: live sign-up end to end, Resend delivery to real inboxes
 - DONE: Atlas Flex backups enabled (Oct 21, 2026)
 

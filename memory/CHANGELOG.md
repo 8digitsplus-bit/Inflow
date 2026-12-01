@@ -672,3 +672,9 @@ All AI responses: no emojis, clean plain-text formatting, rendered via shared AI
 - Linked from the footer (Legal → DPA), the Settings Privacy & legal card and /subprocessors. Accepted automatically through the Terms; signed copy on request.
 - TODO (user): add https://www.inflowft.com/dpa to Terms §27 in Termly. Turn on MFA (Railway, Vercel, Atlas, GitHub, Stripe) and Atlas backups, then add both to DPA Section C.
 - Oct 21, 2026: DPA Section C now includes 2.8 Backups (Atlas Flex: daily snapshots, last 8 kept) and 2.9 Administrator access (MFA/passkeys on database, website hosting, source code and payment providers; Railway still pending). Clause 4.3 now says backup copies are deleted "currently within 8 days". When Railway MFA is on, broaden 2.9 to cover all infrastructure.
+
+## Oct 2026: ProdFix waits for consent + framing protection
+- lib/prodfix.js: ProdFix starts only after Termly consent for the "performance" category (Termly.getConsentState, plus the 'initialized' and 'consent' events). If consent is withdrawn it calls prodfix.destroy() and removes __pf_did/__pf_session. identify, reset and captureError are no-ops until started. If Termly is missing (e.g. ad blocker), ProdFix never starts. Verified in preview: Decline means no __pf_* keys (including after a reload); Accept means keys appear and persist across reloads.
+- Browser-side errors from visitors who decline are no longer reported. Backend ProdFix is unaffected.
+- vercel.json: X-Frame-Options SAMEORIGIN plus CSP frame-ancestors 'self' on all routes (clickjacking; the session cookie is SameSite=None). Vercel-only, so preview is unaffected.
+- Cookie Policy (Termly) republished Oct 29 with all 7 entries correct; legal_content backups refreshed.
